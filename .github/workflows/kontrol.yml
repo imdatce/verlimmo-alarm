@@ -1,0 +1,35 @@
+name: Verlimmo ilan kontrolu
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # her 5 dakikada bir (GitHub bazen birkac dakika geciktirir)
+  workflow_dispatch:         # Actions sekmesinden elle calistirmak icin
+
+permissions:
+  contents: write            # gorulen_ilanlar.json dosyasini kaydetmek icin
+
+concurrency:
+  group: verlimmo
+  cancel-in-progress: false
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Yeni ilanlari kontrol et
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python3 verlimmo_alarm.py
+
+      - name: Gorulen ilanlari kaydet
+        run: |
+          if [ -n "$(git status --porcelain gorulen_ilanlar.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add gorulen_ilanlar.json
+            git commit -m "Gorulen ilanlari guncelle"
+            git push
+          fi

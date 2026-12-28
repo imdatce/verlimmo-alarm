@@ -1,4 +1,18 @@
-# Verlimmo yeni ilan alarmı
+# Emlak ilan alarmı
+
+**Takip edilen siteler (14):** Verlimmo, Livitas, Area, ERA, Heylen, Leximmo, Meeusen, Copandi, Coprimmo, Dewaele, Immo De Laet, Immoscoop, Vastgoed Chase, Jamar.
+
+**Eklenmeyenler:** Zimmo, Immopoint ve Vastgoed03 bu tür programlara izin vermiyor. Bu sitelerde sitenin kendi e-posta alarmını kullan.
+
+## Filtre: `ayarlar.json`
+| Ayar | Anlamı | Örnek |
+|---|---|---|
+| `postcode` | Bütün siteler için bölge | `"2100, 2900-2999"` |
+| `postcode_genis_siteler` | Geniş bölgede ilan veren siteler için bölge (ERA, Heylen, Copandi, Dewaele, Immoscoop). `postcode` doluysa o geçerlidir | `"2000-2999"` |
+| `en_yuksek_fiyat` | En yüksek fiyat | `350000` |
+| `en_az_slaapkamer` | En az slaapkamer sayısı | `2` |
+
+`null` "filtre yok" demektir. Bir ilanda fiyat ya da slaapkamer yazmıyorsa ilan yine bildirilir.
 
 ## 1. iPhone
 1. App Store'dan **ntfy** uygulamasını kur (ücretsiz, hesap gerekmez).
@@ -8,36 +22,38 @@
 > Bu konu adını bilen herkes bildirimleri görebilir. Adı başkasıyla paylaşma.
 
 ## 2a. Bulutta (GitHub Actions, bilgisayar gerekmez)
-- `.github/workflows/kontrol.yml` iş akışı her 5 dakikada bir betiği çalıştırır. Görülen ilanlar depoya kaydedilir.
+- `.github/workflows/kontrol.yml` iş akışı betiği 15 dakikada bir çalıştırmayı dener. Görülen ilanlar depoya kaydedilir.
 - Konu adı depoda yer almaz. `NTFY_TOPIC` adlı bir GitHub Secret olarak saklanır.
-- Depo **public** olmalı: private depolarda aylık ücretsiz dakika 5 dakikalık kontrole yetmez.
-- GitHub zamanlanmış işleri bazen 5–15 dakika geciktirir.
+- Depo **public** olmalı: private depolarda aylık ücretsiz dakika bu sıklıkta kontrole yetmez.
+- GitHub zamanı garanti etmez. Aralık 2026'da çalışmalar arasında 4–11 saat geçtiği görüldü.
 - Depoda 60 gün hiç commit olmazsa GitHub zamanlamayı durdurur. Bu olursa Actions sekmesinden yeniden etkinleştirmek gerekir.
-- Elle çalıştırmak için: Actions → "Verlimmo ilan kontrolu" → Run workflow.
+- Elle çalıştırmak için: Actions → "Emlak ilan kontrolu" → Run workflow.
 
 ## 2b. Kendi bilgisayarında
 Bilgisayarda **Python 3** kurulu olmalı. Ek paket gerekmez. `verlimmo-alarm` klasörünü (`ntfy_konu.txt` dahil) bilgisayara kopyala.
 
 Önce bir kez elle çalıştır. İlk çalışmada mevcut ilanlar kaydedilir ve telefona "alarm kuruldu" bildirimi gelir:
 ```
-python3 verlimmo_alarm.py      (Windows'ta: py verlimmo_alarm.py)
+python3 alarm.py      (Windows'ta: py alarm.py)
 ```
 
-### Windows: her 5 dakikada bir çalıştırma
+### Windows: her 15 dakikada bir çalıştırma
 Komut İstemi'ni aç. Yolu kendi klasörüne göre düzelt:
 ```
-schtasks /Create /SC MINUTE /MO 5 /TN "VerlimmoAlarm" /TR "pyw C:\verlimmo-alarm\verlimmo_alarm.py"
+schtasks /Create /SC MINUTE /MO 15 /TN "VerlimmoAlarm" /TR "pyw C:\verlimmo-alarm\alarm.py"
 ```
 (`pyw` komutu siyah pencere açmadan çalışır.) Silmek için: `schtasks /Delete /TN "VerlimmoAlarm" /F`
 
 ### Linux / Mac: cron
 `crontab -e` komutunu çalıştır ve şu satırı ekle:
 ```
-*/5 * * * * cd /YOL/verlimmo-alarm && /usr/bin/python3 verlimmo_alarm.py >> alarm.log 2>&1
+*/15 * * * * cd /YOL/verlimmo-alarm && /usr/bin/python3 alarm.py >> alarm.log 2>&1
 ```
 
 ## Notlar
-- Betik ana sayfadaki "Recent aanbod" bölümünü (son 15 satılık ilan) okur. Yeni bir ilan numarası görünce bildirim gönderir. Bildirime dokununca ilan sayfası açılır.
+- Betik her sitenin satılık listesini okur. Yeni bir ilan görünce bildirim gönderir. Bildirime dokununca ilan sayfası açılır.
 - Görülen ilanlar `gorulen_ilanlar.json` dosyasında tutulur. Bu dosya silinirse betik sıfırdan başlar.
-- Site tasarımı değişir ve ilanlar okunamaz hale gelirse bir kez uyarı bildirimi gelir.
-- Bilgisayar açık ve internete bağlı olmalı. Uyku modunu kapatmak iyi olur.
+- Bir site art arda 3 kez okunamazsa o site için bir kez uyarı gelir. Diğer siteler çalışmaya devam eder.
+- Bir sitede aynı anda 10'dan fazla yeni ilan görünürse tek bir özet bildirimi gelir.
+- Site eklemek ya da çıkarmak için `siteler.py` içindeki `SITELER` listesini düzenle. Test: `python3 -m unittest`.
+- Kendi bilgisayarında çalıştırıyorsan bilgisayar açık ve internete bağlı olmalı.

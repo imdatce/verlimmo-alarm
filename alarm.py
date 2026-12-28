@@ -74,14 +74,16 @@ def postcode_uygun(kod, kural):
 
 
 KONUT_RE = re.compile(r"huis|woning|woonst|appartement|studio|villa|etage|verdieping|penthouse|"
-                      r"duplex|triplex|loft|bungalow|hoeve|gelijkvloers|flat|assistentie", re.I)
+                      r"duplex|triplex|loft|bungalow|hoeve|gelijkvloers|flat|assistentie|slaapkamer|slpk", re.I)
 KONUT_DISI_RE = re.compile(r"garage|parking|staanplaats|berging|grond|perceel|kantoor|handel|winkel|"
                            r"commercieel|industrie|bedrijf|loods|magazijn|horeca|kmo", re.I)
 
 
 def konut_mu(ilan):
     """Sadece acikca konut olmayanlari eler (garage, grond, kantoor...)."""
-    metin = ilan["baslik"] + " " + re.sub(r"^https?://[^/]+", "", ilan["url"])
+    if ilan["slaapkamer"]:
+        return True
+    metin = ilan["baslik"] + " " + ilan["adres"] + " " + re.sub(r"^https?://[^/]+", "", ilan["url"])
     return bool(KONUT_RE.search(metin)) or not KONUT_DISI_RE.search(metin)
 
 

@@ -92,7 +92,7 @@ class Alarm(unittest.TestCase):
         self.kur("1")
         self.ilanlar.update({"a": ilan("a", postcode=8400), "b": ilan("b", fiyat=500000),
                              "c": ilan("c", slaapkamer=1), "d": ilan("d", postcode=None, fiyat=None),
-                             "e": ilan("e", fiyat=199000), "f": ilan("f", baslik="Garage te koop"),
+                             "e": ilan("e", fiyat=199000), "f": ilan("f", baslik="Garage te koop", slaapkamer=None),
                              "g": ilan("g", baslik="Appartement met garage", fiyat=200000)})
         alarm.main()
         self.assertEqual([l for _, l in self.giden], ["https://x.be/d", "https://x.be/g"])

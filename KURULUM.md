@@ -15,12 +15,12 @@
 
 `null` "filtre yok" demektir. Bir ilanda fiyat ya da slaapkamer yazmıyorsa ilan yine bildirilir.
 
-## 1. iPhone
-1. App Store'dan **ntfy** uygulamasını kur (ücretsiz, hesap gerekmez).
+## 1. Telefon (bildirim alacak herkes aynısını yapar)
+1. App Store'dan (Android'de Play Store) **ntfy** uygulamasını kur (ücretsiz, hesap gerekmez).
 2. Uygulamayı aç ve **+** düğmesine bas. Konu adı olarak `ntfy_konu.txt` dosyasındaki değeri yaz (depoda yer almaz).
 3. Bildirim iznini ver.
 
-> Bu konu adını bilen herkes bildirimleri görebilir. Adı başkasıyla paylaşma.
+> Bu konu adını bilen herkes bildirimleri görebilir. Adı sadece bildirim alacak kişilerle paylaş.
 
 ## 2a. Bulutta (GitHub Actions, bilgisayar gerekmez)
 - `.github/workflows/kontrol.yml` iş akışı betiği 15 dakikada bir çalıştırmayı dener. Görülen ilanlar depoya kaydedilir.

@@ -113,6 +113,11 @@ def uygun(ilan, ayar):
             and not (ayar.get("tuin_gerekli") and ilan.get("tuin") is False))
 
 
+def fiyat_dustu(eski, yeni):
+    """Kurusluk oynamalari ve yanlis okunmus olabilecek asiri dususleri saymaz."""
+    return bool(eski and yeni and eski * 0.5 <= yeni <= eski * 0.995)
+
+
 def fiyat_yaz(fiyat):
     return "€ " + f"{fiyat:,}".replace(",", ".") if fiyat else "fiyat yok"
 
@@ -144,7 +149,8 @@ def siteyi_kontrol_et(anahtar, site, hafiza, ayar):
 
     if kayit is None or kayit["gorulen"] is None:
         # Ilk basarili okuma: mevcut ilanlari kaydet, bildirim yagmuru yapma
-        hafiza["siteler"][anahtar] = {"gorulen": sorted(ilanlar), "hata": 0, "uyarildi": False}
+        hafiza["siteler"][anahtar] = {"gorulen": sorted(ilanlar), "hata": 0, "uyarildi": False,
+                                        "fiyat": {n: i["fiyat"] for n, i in ilanlar.items() if i["fiyat"]}}
         hafiza_yaz(hafiza)
         print(f"{site['ad']}: ilk calisma, {len(ilanlar)} ilan kaydedildi.")
         return len(ilanlar)
@@ -154,15 +160,26 @@ def siteyi_kontrol_et(anahtar, site, hafiza, ayar):
         hafiza_yaz(hafiza)
 
     gorulen = set(kayit["gorulen"])
+    fiyatlar = kayit.setdefault("fiyat", {})  # listede gorulen son fiyatlar
 
     def goruldu(nolar):
         gorulen.update(nolar)
         kayit["gorulen"] = sorted(gorulen)
+        for no in nolar:
+            if ilanlar[no]["fiyat"]:
+                fiyatlar[no] = ilanlar[no]["fiyat"]
         hafiza_yaz(hafiza)
 
-    bildirilecek, elenen, ayrinti = {}, [], 0
-    for no in (n for n in ilanlar if n not in gorulen):
-        ilan = ilanlar[no]
+    bildirilecek, islenen, ayrinti = {}, [], 0
+    for no, ilan in ilanlar.items():
+        eski = None
+        if no in gorulen:
+            if not ilan["fiyat"] or ilan["fiyat"] == fiyatlar.get(no):
+                continue
+            if not fiyat_dustu(fiyatlar.get(no), ilan["fiyat"]):
+                islenen.append(no)  # ilk kez okunan ya da artan fiyat: sadece kaydet
+                continue
+            eski = fiyatlar[no]
         # Listedeki bilgiyle elenenin sayfasini bosuna acma
         if uygun(ilan, ayar) and ayrinti < AYRINTI_SINIRI and (ilan.get("eksik") or ayar.get("tuin_gerekli")):
             ayrinti += 1
@@ -171,23 +188,29 @@ def siteyi_kontrol_et(anahtar, site, hafiza, ayar):
             except Exception as e:
                 print(f"{site['ad']}: ayrinti okunamadi {ilan['url']} ({type(e).__name__})", file=sys.stderr)
         if uygun(ilan, ayar):
-            bildirilecek[no] = ilan
+            bildirilecek[no] = dict(ilan, eski_fiyat=eski)
         else:
-            elenen.append(no)
-    if elenen:
-        goruldu(elenen)
+            islenen.append(no)
+    if islenen:
+        goruldu(islenen)
 
-    print(f"{site['ad']}: {len(ilanlar)} ilan, {len(bildirilecek)} yeni, {len(elenen)} filtreye takildi.")
+    dusen = sum(1 for i in bildirilecek.values() if i["eski_fiyat"])
+    print(f"{site['ad']}: {len(ilanlar)} ilan, bildirilecek {len(bildirilecek) - dusen} yeni, {dusen} fiyat dususu.")
     if len(bildirilecek) > OZET_ESIGI:
-        bildir(f"{site['ad']}: {len(bildirilecek)} yeni ilan", "Listeyi acmak icin dokun.", site["liste"])
+        bildir(f"{site['ad']}: {len(bildirilecek)} yeni ilan ya da fiyat düşüşü",
+               "Listeyi açmak için dokun.", site["liste"])
         goruldu(bildirilecek)
         return None
     for no, ilan in bildirilecek.items():
         oda = f"{ilan['slaapkamer']} slaapkamer" if ilan["slaapkamer"] else ""
         tuin = {True: "tuin var", None: "tuin belirtilmemiş"}[ilan.get("tuin")] if ayar.get("tuin_gerekli") else ""
         ozellik = ", ".join(x for x in (oda, tuin) if x)
-        mesaj = "\n".join(x for x in (ilan["baslik"], ilan["adres"], ozellik) if x)
-        bildir(f"{site['ad']}: {fiyat_yaz(ilan['fiyat'])}", mesaj or ilan["url"], ilan["url"])
+        baslik = f"{site['ad']}: {fiyat_yaz(ilan['fiyat'])}"
+        if ilan["eski_fiyat"]:
+            baslik = f"{site['ad']}: fiyat düştü, {fiyat_yaz(ilan['fiyat'])}"
+            ozellik = f"Eski fiyat {fiyat_yaz(ilan['eski_fiyat'])}\n{ozellik}".strip()
+        bildir(baslik, "\n".join(x for x in (ilan["baslik"], ilan["adres"], ozellik) if x) or ilan["url"],
+               ilan["url"])
         goruldu([no])  # her bildirimden hemen sonra kaydet: ayni ilan iki kez gelmez
     return None
 

@@ -54,6 +54,7 @@ schtasks /Create /SC MINUTE /MO 15 /TN "VerlimmoAlarm" /TR "pyw C:\verlimmo-alar
 
 ## Notlar
 - Betik her sitenin satılık listesini okur. Yeni bir ilan görünce bildirim gönderir. Bildirime dokununca ilan sayfası açılır.
+- Bilinen bir ilanın fiyatı düşer ve yeni fiyat filtreye uyarsa "fiyat düştü" bildirimi gelir. Bu, sadece betiğin okuduğu liste sayfalarında görünen ilanlar için çalışır.
 - Görülen ilanlar `gorulen_ilanlar.json` dosyasında tutulur. Bu dosya silinirse betik sıfırdan başlar.
 - Bir site art arda 3 kez okunamazsa o site için bir kez uyarı gelir. Diğer siteler çalışmaya devam eder.
 - Bir sitede aynı anda 10'dan fazla yeni ilan görünürse tek bir özet bildirimi gelir.

@@ -101,6 +101,37 @@ class Alarm(unittest.TestCase):
         alarm.main()
         self.assertEqual([l for _, l in self.giden], ["https://x.be/d", "https://x.be/g"])
 
+    def test_fiyat_dususu(self):
+        self.ayar.write_text('{"en_yuksek_fiyat": 375000}')
+        self.kur("1", "2", "3", "4")
+        def fiyat(**k):
+            self.ilanlar = {n: ilan(n, fiyat=k.get("f" + n)) for n in "1234"}
+            self.giden.clear()
+            alarm.main()
+            return [l[-1] for _, l in self.giden]
+        self.assertEqual(fiyat(f1=390000, f2=360000, f3=500000, f4=300000), [])  # artis: sessiz
+        # 1 filtreye girdi, 2 icinde dustu, 3 hala pahali, 4 okunamadi
+        self.assertEqual(fiyat(f1=370000, f2=350000, f3=450000), ["1", "2"])
+        self.assertEqual(self.giden[0][0], "X: fiyat düştü, € 370.000")
+        self.assertEqual(fiyat(f1=370000, f2=350000, f3=450000, f4=300000), [])  # tekrar yok
+        self.assertEqual(fiyat(f1=37000, f2=350000, f3=370000, f4=300000), ["3"])  # 37.000: yanlis okuma
+
+    def test_fiyatsiz_eski_kayit_sessizce_dolar(self):
+        self.dosya.write_text('{"siteler": {"x": {"gorulen": ["1"], "hata": 0, "uyarildi": false}}}')
+        self.ilanlar = {"1": ilan("1")}
+        alarm.main()
+        self.assertEqual(self.giden, [])
+        self.assertEqual(alarm.hafiza_oku()["siteler"]["x"]["fiyat"], {"1": 300000})
+
+    def test_gonderilemeyen_dusus_tekrar_denenir(self):
+        self.kur("1")
+        self.ilanlar = {"1": ilan("1", fiyat=280000)}
+        self.bozuk = {"https://x.be/1"}
+        alarm.main()
+        self.bozuk = set()
+        alarm.main(); alarm.main()
+        self.assertEqual(len(self.giden), 1)
+
     def test_eski_hafiza_dosyasi(self):
         self.dosya.write_text('{"gorulen": ["1", "2"], "uyari_gonderildi": false}')
         self.assertEqual(alarm.hafiza_oku()["siteler"]["verlimmo"]["gorulen"], ["1", "2"])

@@ -73,18 +73,32 @@ def postcode_uygun(kod, kural):
     return False
 
 
-KONUT_RE = re.compile(r"huis|woning|woonst|appartement|studio|villa|etage|verdieping|penthouse|"
-                      r"duplex|triplex|loft|bungalow|hoeve|gelijkvloers|flat|assistentie|slaapkamer|slpk", re.I)
-KONUT_DISI_RE = re.compile(r"garage|parking|staanplaats|berging|grond|perceel|kantoor|handel|winkel|"
-                           r"commercieel|industrie|bedrijf|loods|magazijn|horeca|kmo", re.I)
+TIP_KELIMELERI = {
+    "huis": r"huis|huizen|woning|villa|bungalow|hoeve|bel-etage|cottage|chalet|boerderij",
+    "appartement": r"appartement|\bapp\b|studio|penthouse|duplex|triplex|loft|flat|gelijkvloers|"
+                   r"verdieping|assistentie",
+    "diger": r"garage|parking|staanplaats|berging|grond|perceel|kantoor|handel|winkel|commercieel|"
+             r"industrie|bedrijf|loods|magazijn|horeca|kmo|opbrengst|investering",
+}
 
 
-def konut_mu(ilan):
-    """Sadece acikca konut olmayanlari eler (garage, grond, kantoor...)."""
-    if ilan["slaapkamer"]:
-        return True
-    metin = ilan["baslik"] + " " + ilan["adres"] + " " + re.sub(r"^https?://[^/]+", "", ilan["url"])
-    return bool(KONUT_RE.search(metin)) or not KONUT_DISI_RE.search(metin)
+def tip_bul(ilan):
+    """"huis", "appartement", "diger" ya da anlasilmazsa None.
+
+    Once sitenin kendi tipine bakar (linkteki "/huis/", "huis-te-koop" ya da
+    "- huis -"), yoksa baslikta en once gecen kelimeye: "Huis met garage" -> huis.
+    """
+    yol = re.sub(r"^https?://[^/]+", "", ilan["url"]).lower()
+    resmi = re.search(r"/([a-z-]+?)(?:/|-te-koop|-te-|-in-)", re.sub(r"^/(?:nl/)?(?:te-koop|kopen|aanbod/te-koop)"
+                      r"(?:/[a-z0-9()-]+(?=/[a-z]+/))?", "", yol))
+    adaylar = [" ".join(re.findall(r"- ([a-z]+) -", ilan["adres"].lower())),
+               resmi.group(1) if resmi else "", ilan["baslik"].lower(), yol]
+    for metin in adaylar:
+        ilkler = [(m.start(), tip) for tip, desen in TIP_KELIMELERI.items()
+                  if (m := re.search(desen, metin))]
+        if ilkler:
+            return min(ilkler)[1]
+    return None
 
 
 def uygun(ilan, ayar):
@@ -95,7 +109,8 @@ def uygun(ilan, ayar):
             and not (asgari and fiyat and fiyat < asgari)
             and not (azami and fiyat and fiyat > azami)
             and not (asgari_oda and ilan["slaapkamer"] and ilan["slaapkamer"] < asgari_oda)
-            and not (ayar.get("sadece_konut") and not konut_mu(ilan)))
+            and not (ayar.get("tipler") and tip_bul(ilan) not in ayar["tipler"] + [None])
+            and not (ayar.get("tuin_gerekli") and ilan.get("tuin") is False))
 
 
 def fiyat_yaz(fiyat):
@@ -148,11 +163,11 @@ def siteyi_kontrol_et(anahtar, site, hafiza, ayar):
     bildirilecek, elenen, ayrinti = {}, [], 0
     for no in (n for n in ilanlar if n not in gorulen):
         ilan = ilanlar[no]
-        # Zaten bolge disi oldugu belli olanin sayfasini bosuna acma
-        if ilan.get("eksik") and uygun(ilan, ayar) and ayrinti < AYRINTI_SINIRI:
+        # Listedeki bilgiyle elenenin sayfasini bosuna acma
+        if uygun(ilan, ayar) and ayrinti < AYRINTI_SINIRI and (ilan.get("eksik") or ayar.get("tuin_gerekli")):
             ayrinti += 1
             try:
-                ilan = siteler.eksikleri_tamamla(ilan)
+                ilan = siteler.ayrinti_ekle(ilan)
             except Exception as e:
                 print(f"{site['ad']}: ayrinti okunamadi {ilan['url']} ({type(e).__name__})", file=sys.stderr)
         if uygun(ilan, ayar):
@@ -169,7 +184,9 @@ def siteyi_kontrol_et(anahtar, site, hafiza, ayar):
         return None
     for no, ilan in bildirilecek.items():
         oda = f"{ilan['slaapkamer']} slaapkamer" if ilan["slaapkamer"] else ""
-        mesaj = "\n".join(x for x in (ilan["baslik"], ilan["adres"], oda) if x)
+        tuin = {True: "tuin var", None: "tuin belirtilmemiş"}[ilan.get("tuin")] if ayar.get("tuin_gerekli") else ""
+        ozellik = ", ".join(x for x in (oda, tuin) if x)
+        mesaj = "\n".join(x for x in (ilan["baslik"], ilan["adres"], ozellik) if x)
         bildir(f"{site['ad']}: {fiyat_yaz(ilan['fiyat'])}", mesaj or ilan["url"], ilan["url"])
         goruldu([no])  # her bildirimden hemen sonra kaydet: ayni ilan iki kez gelmez
     return None

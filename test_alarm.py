@@ -87,13 +87,17 @@ class Alarm(unittest.TestCase):
 
     def test_filtre(self):
         self.ayar.write_text(json.dumps({"postcode": "2000-2999", "en_dusuk_fiyat": 200000,
-                                         "sadece_konut": True,
+                                         "tipler": ["huis"], "tuin_gerekli": True,
                                          "en_yuksek_fiyat": 400000, "en_az_slaapkamer": 2}))
+        tuin = {"https://x.be/h": False}
+        p = mock.patch.object(siteler, "ayrinti_ekle", lambda i: dict(i, tuin=tuin.get(i["url"], True)))
+        p.start(); self.addCleanup(p.stop)
         self.kur("1")
         self.ilanlar.update({"a": ilan("a", postcode=8400), "b": ilan("b", fiyat=500000),
                              "c": ilan("c", slaapkamer=1), "d": ilan("d", postcode=None, fiyat=None),
                              "e": ilan("e", fiyat=199000), "f": ilan("f", baslik="Garage te koop", slaapkamer=None),
-                             "g": ilan("g", baslik="Appartement met garage", fiyat=200000)})
+                             "g": ilan("g", baslik="Huis met garage", fiyat=200000), "h": ilan("h"),
+                             "i": ilan("i", baslik="Appartement in herenhuis")})
         alarm.main()
         self.assertEqual([l for _, l in self.giden], ["https://x.be/d", "https://x.be/g"])
 
@@ -114,6 +118,24 @@ class Okuma(unittest.TestCase):
     def test_ayri_kutular_ve_eurosuz_fiyat(self):
         k = self.kart("<b>2170</b><b>Merksem</b><b>320 000</b>")
         self.assertEqual((k["adres"], k["fiyat"]), ("2170 Merksem", 320000))
+
+    def test_tuin(self):
+        for metin, beklenen in (("Tuin | Ja", True), ("zonnige stadstuin", True), ("gezellig tuintje", True),
+                                ("Tuin | Nee", False), ("huis zonder tuin", False), ("voortuin en tuinhuis", None),
+                                ("ruim terras", None)):
+            self.assertIs(siteler.tuin_bul(metin), beklenen, metin)
+
+    def test_tip(self):
+        for url, baslik, adres, beklenen in (
+                ("https://a.be/nl/te-koop/borgerhout/huis/x-met-garage/1/", "", "", "huis"),
+                ("https://a.be/nl/te-koop/huizingen/appartement/mooi/1/", "", "", "appartement"),
+                ("https://a.be/kopen/huis-te-koop-in-riemst/3", "", "", "huis"),
+                ("https://a.be/te-koop/rustig-wonen/", "Rustig", "2000 Antwerpen - appartement - 3 slpk", "appartement"),
+                ("https://a.be/te-koop/79-ruime-woning-donk", "Ruime woning", "", "huis"),
+                ("https://a.be/te-koop/2100-deurne/1SG", "Huis te koop in Regenbooglei", "", "huis"),
+                ("https://a.be/nl/handelswoning/te-koop/rumst/4/", "", "", "diger"),
+                ("https://a.be/te-koop/droom/", "Droomplek", "", None)):
+            self.assertEqual(alarm.tip_bul(siteler.ilan(url, baslik, adres)), beklenen, url)
 
     def test_satilmis(self):
         self.assertIsNone(self.kart("<b>Verkocht</b><b>2170 Merksem</b>"))

@@ -11,9 +11,10 @@
 | `en_dusuk_fiyat` | En düşük fiyat | `200000` |
 | `en_yuksek_fiyat` | En yüksek fiyat | `350000` |
 | `en_az_slaapkamer` | En az slaapkamer sayısı | `2` |
-| `sadece_konut` | Garage, grond, kantoor gibi konut olmayanları eler | `true` |
+| `tipler` | Ev tipi: `huis`, `appartement`, `diger` | `["huis"]` |
+| `tuin_gerekli` | "Tuin yok" yazan ilanı eler. Tuin yazmıyorsa ilan notla gelir | `true` |
 
-`null` "filtre yok" demektir. Bir ilanda fiyat ya da slaapkamer yazmıyorsa ilan yine bildirilir.
+`null` "filtre yok" demektir. Bir ilanda fiyat, tip ya da slaapkamer yazmıyorsa ilan yine bildirilir.
 
 ## 1. Telefon (bildirim alacak herkes aynısını yapar)
 1. App Store'dan (Android'de Play Store) **ntfy** uygulamasını kur (ücretsiz, hesap gerekmez).

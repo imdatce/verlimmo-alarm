@@ -72,7 +72,7 @@ def karttan_ilan(url, parca):
     adres = adres or next((m for m in metinler if re.fullmatch(r"(?!EPC)[A-Z][A-Z '-]{3,30}", m)), "")
     url_pc = re.search(r"/([1-9]\d{3})-[a-z]", url)
     baslik = next((b for b in (" ".join(duz_metin(x)) for x in BASLIK_RE.findall(parca))
-                   if b and "€" not in b), "") or slug_basligi(url)
+                   if b and "€" not in b and "cookie" not in b.lower()), "") or slug_basligi(url)
     s = SLAAPKAMER_RE.search(tum)
     fiyat = fiyat_bul(tum) or fiyat_bul(genis) or next(  # Leximmo € yazmaz: "320 000"
         (int(re.sub(r"\D", "", m)) for m in metinler if re.fullmatch(r"\d{2,3}(?:\s\d{3})+", m)), None)
@@ -234,16 +234,40 @@ SITELER = {
 }
 
 
-def eksikleri_tamamla(bilgi):
-    """Eksik gelen ilanin fiyat ve adresini ilan sayfasindan okur."""
+# Ilan sayfasinin altindaki "benzer ilanlar" bolumu baska evlerin bilgisidir
+BENZER_RE = re.compile(r"\| (?:Gelijkaardige|Vergelijkbare|Gerelateerde|Misschien ook|Andere panden|"
+                       r"Bekijk ook|Ook interessant)", re.I)
+# "voortuin" ve "tuinhuis" bahce sayilmaz; "stadstuin" ve "tuintje" sayilir
+TUIN_RE = re.compile(r"(?<!voor)(?<!kinder)(?<!winter)tuin(?:tje|en)?\b", re.I)
+TUIN_YOK_RE = re.compile(r"\b(?:geen|zonder)\s+(?:\w+\s+)?tuin\b|\btuin\s*[|:]+\s*nee[n]?\b", re.I)
+
+
+def tuin_bul(metin):
+    """True: tuin var, False: yok diyor, None: ilanda yazmiyor."""
+    kalan = TUIN_YOK_RE.sub(" ", metin)
+    if TUIN_RE.search(kalan):
+        return True
+    return False if kalan != metin else None
+
+
+def ayrinti_ekle(bilgi):
+    """Ilan sayfasini acar: tuin bilgisini ve listede eksik kalanlari okur."""
     sayfa = getir(bilgi["url"])
     m = re.search(r"<title>([^<]*)", sayfa)
     baslik = html.unescape(m.group(1)).strip() if m else ""
+    govde = " | ".join(duz_metin(sayfa[max(sayfa.find("<body"), 0):]))
+    govde = BENZER_RE.split(govde)[0]
+    # Meeusen aciklamayi sadece meta etiketine yazar
+    meta = " | ".join(html.unescape(x) for x in re.findall(
+        r'<meta[^>]*(?:name|property)="(?:og:)?description"[^>]*content="([^"]*)"', sayfa))
+    yeni = dict(bilgi, tuin=tuin_bul(f"{baslik} | {bilgi['baslik']} | {meta} | {govde}"))
+    if not bilgi.get("eksik"):
+        return yeni
     p = POSTCODE_RE.search(baslik)
-    govde = " | ".join(duz_metin(sayfa[sayfa.find("<body"):]))
     fiyatlar = [f for f in (fiyat_bul(x.group(0)) for x in FIYAT_RE.finditer(govde)) if f and f >= 20000]
     s = SLAAPKAMER_RE.search(govde)
-    return dict(bilgi, baslik=(baslik or bilgi["baslik"])[:90], eksik=False,
+    yeni.update(baslik=(baslik or bilgi["baslik"])[:90], eksik=False,
                 postcode=bilgi["postcode"] or (int(p.group(1)) if p else None),
                 fiyat=bilgi["fiyat"] or (fiyatlar[0] if fiyatlar else None),
                 slaapkamer=bilgi["slaapkamer"] or (int(s.group(1)) if s else None))
+    return yeni

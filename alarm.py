@@ -6,6 +6,7 @@ kontrol eder. Siteler siteler.py, filtreler ayarlar.json dosyasindadir.
 """
 import json
 import os
+import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -72,13 +73,27 @@ def postcode_uygun(kod, kural):
     return False
 
 
-def uygun(ilan, ayar, genis):
+KONUT_RE = re.compile(r"huis|woning|woonst|appartement|studio|villa|etage|verdieping|penthouse|"
+                      r"duplex|triplex|loft|bungalow|hoeve|gelijkvloers|flat|assistentie", re.I)
+KONUT_DISI_RE = re.compile(r"garage|parking|staanplaats|berging|grond|perceel|kantoor|handel|winkel|"
+                           r"commercieel|industrie|bedrijf|loods|magazijn|horeca|kmo", re.I)
+
+
+def konut_mu(ilan):
+    """Sadece acikca konut olmayanlari eler (garage, grond, kantoor...)."""
+    metin = ilan["baslik"] + " " + re.sub(r"^https?://[^/]+", "", ilan["url"])
+    return bool(KONUT_RE.search(metin)) or not KONUT_DISI_RE.search(metin)
+
+
+def uygun(ilan, ayar):
     """Bilinmeyen bilgi ilani elemez: kacirmaktansa fazla bildirmek daha iyi."""
-    kural = ayar.get("postcode") or (ayar.get("postcode_genis_siteler") if genis else None)
-    azami, asgari_oda = ayar.get("en_yuksek_fiyat"), ayar.get("en_az_slaapkamer")
-    return (postcode_uygun(ilan["postcode"], kural)
-            and not (azami and ilan["fiyat"] and ilan["fiyat"] > azami)
-            and not (asgari_oda and ilan["slaapkamer"] and ilan["slaapkamer"] < asgari_oda))
+    asgari, azami = ayar.get("en_dusuk_fiyat"), ayar.get("en_yuksek_fiyat")
+    fiyat, asgari_oda = ilan["fiyat"], ayar.get("en_az_slaapkamer")
+    return (postcode_uygun(ilan["postcode"], ayar.get("postcode"))
+            and not (asgari and fiyat and fiyat < asgari)
+            and not (azami and fiyat and fiyat > azami)
+            and not (asgari_oda and ilan["slaapkamer"] and ilan["slaapkamer"] < asgari_oda)
+            and not (ayar.get("sadece_konut") and not konut_mu(ilan)))
 
 
 def fiyat_yaz(fiyat):
@@ -132,13 +147,13 @@ def siteyi_kontrol_et(anahtar, site, hafiza, ayar):
     for no in (n for n in ilanlar if n not in gorulen):
         ilan = ilanlar[no]
         # Zaten bolge disi oldugu belli olanin sayfasini bosuna acma
-        if ilan.get("eksik") and uygun(ilan, ayar, site.get("genis")) and ayrinti < AYRINTI_SINIRI:
+        if ilan.get("eksik") and uygun(ilan, ayar) and ayrinti < AYRINTI_SINIRI:
             ayrinti += 1
             try:
                 ilan = siteler.eksikleri_tamamla(ilan)
             except Exception as e:
                 print(f"{site['ad']}: ayrinti okunamadi {ilan['url']} ({type(e).__name__})", file=sys.stderr)
-        if uygun(ilan, ayar, site.get("genis")):
+        if uygun(ilan, ayar):
             bildirilecek[no] = ilan
         else:
             elenen.append(no)

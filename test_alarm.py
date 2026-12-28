@@ -26,7 +26,7 @@ class Alarm(unittest.TestCase):
             if isinstance(self.ilanlar, Exception):
                 raise self.ilanlar
             return self.ilanlar
-        site = {"x": {"ad": "X", "liste": "https://x.be", "genis": True, "oku": oku}}
+        site = {"x": {"ad": "X", "liste": "https://x.be", "oku": oku}}
         for p in (mock.patch.object(alarm, "HAFIZA_DOSYASI", self.dosya),
                   mock.patch.object(alarm, "AYAR_DOSYASI", self.ayar),
                   mock.patch.object(alarm, "bildir", bildir),
@@ -86,13 +86,16 @@ class Alarm(unittest.TestCase):
         self.assertEqual(len(self.giden), 1)
 
     def test_filtre(self):
-        self.ayar.write_text(json.dumps({"postcode_genis_siteler": "2000-2999",
+        self.ayar.write_text(json.dumps({"postcode": "2000-2999", "en_dusuk_fiyat": 200000,
+                                         "sadece_konut": True,
                                          "en_yuksek_fiyat": 400000, "en_az_slaapkamer": 2}))
         self.kur("1")
         self.ilanlar.update({"a": ilan("a", postcode=8400), "b": ilan("b", fiyat=500000),
-                             "c": ilan("c", slaapkamer=1), "d": ilan("d", postcode=None, fiyat=None)})
+                             "c": ilan("c", slaapkamer=1), "d": ilan("d", postcode=None, fiyat=None),
+                             "e": ilan("e", fiyat=199000), "f": ilan("f", baslik="Garage te koop"),
+                             "g": ilan("g", baslik="Appartement met garage", fiyat=200000)})
         alarm.main()
-        self.assertEqual([l for _, l in self.giden], ["https://x.be/d"])
+        self.assertEqual([l for _, l in self.giden], ["https://x.be/d", "https://x.be/g"])
 
     def test_eski_hafiza_dosyasi(self):
         self.dosya.write_text('{"gorulen": ["1", "2"], "uyari_gonderildi": false}')

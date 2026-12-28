@@ -7,10 +7,11 @@
 ## Filtre: `ayarlar.json`
 | Ayar | Anlamı | Örnek |
 |---|---|---|
-| `postcode` | Bütün siteler için bölge | `"2100, 2900-2999"` |
-| `postcode_genis_siteler` | Geniş bölgede ilan veren siteler için bölge (ERA, Heylen, Copandi, Dewaele, Immoscoop). `postcode` doluysa o geçerlidir | `"2000-2999"` |
+| `postcode` | Bölge | `"2100, 2900-2999"` |
+| `en_dusuk_fiyat` | En düşük fiyat | `200000` |
 | `en_yuksek_fiyat` | En yüksek fiyat | `350000` |
 | `en_az_slaapkamer` | En az slaapkamer sayısı | `2` |
+| `sadece_konut` | Garage, grond, kantoor gibi konut olmayanları eler | `true` |
 
 `null` "filtre yok" demektir. Bir ilanda fiyat ya da slaapkamer yazmıyorsa ilan yine bildirilir.
 

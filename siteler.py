@@ -3,9 +3,6 @@
 Her sitenin bir "oku" fonksiyonu vardir. Bu fonksiyon {ilan_no: ilan} dondurur.
 Bir ilan: url, baslik, adres, fiyat (sayi ya da None), postcode, slaapkamer.
 
-"genis": True  -> site genis bir bolgede ilan veriyor. Boyle siteler icin
-                  ayarlar.json icindeki "postcode_genis_siteler" filtresi gecerlidir.
-
 Bilerek eklenmeyenler (site kendi robots.txt dosyasinda bu tur programlara
 izin vermiyor ya da erisim engelleniyor): zimmo.be, immopoint.be, vastgoed03.be.
 """
@@ -195,11 +192,11 @@ SITELER = {
         r'href="(https://www\.livitas\.be/[a-z0-9-]*te-koop[a-z0-9-]*/(?P<no>\d+)/)"',
         "https://www.livitas.be/ons-aanbod/", "https://www.livitas.be/ons-aanbod/pagina-2/")},
     "area": {"ad": "Area", "liste": "https://www.area.be/nl/te-koop/", "oku": area},
-    "era": {"ad": "ERA", "genis": True, "liste": "https://www.era.be/nl/te-koop", "oku": liste(
+    "era": {"ad": "ERA", "liste": "https://www.era.be/nl/te-koop", "oku": liste(
         r'<article[^>]*\babout="(/nl/te-koop/(?P<no>[^"/]+/[^"/]+/[^"/]+))"',
         "https://www.era.be/nl/te-koop/antwerpen", "https://www.era.be/nl/te-koop",
         "https://www.era.be/nl/te-koop?page=2", "https://www.era.be/nl/te-koop?page=3")},
-    "heylen": {"ad": "Heylen", "genis": True, "liste": "https://www.heylenvastgoed.be/kopen",
+    "heylen": {"ad": "Heylen", "liste": "https://www.heylenvastgoed.be/kopen",
                "oku": liste_ve_sitemap(
                    r'href="(/kopen/[a-z0-9-]+-te-koop-[^"/]*/(?P<no>\d+))"',
                    "https://www.heylenvastgoed.be/kopen",
@@ -211,12 +208,12 @@ SITELER = {
     "meeusen": {"ad": "Meeusen", "liste": "https://www.meeusenvastgoed.be/te-koop", "oku": liste(
         r'href="(https://www\.meeusenvastgoed\.be/te-koop/(?P<no>\d+)-[^"]*)"',
         "https://www.meeusenvastgoed.be/te-koop")},
-    "copandi": {"ad": "Copandi", "genis": True, "liste": "https://copandi.be/te-koop", "oku": copandi},
+    "copandi": {"ad": "Copandi", "liste": "https://copandi.be/te-koop", "oku": copandi},
     # Coprimmo: liste sayfasi bos gelir; ana sayfadaki "Nieuwste aanbod" okunur. goal=1 kiralik demek.
     "coprimmo": {"ad": "Coprimmo", "liste": "https://www.coprimmo.be/nl/te-koop", "oku": liste(
         r'href="(/nl/component/properties/\?id=(?P<no>\d+)&amp;view=detail(?!&amp;goal=1)[^"]*)"',
         "https://www.coprimmo.be/nl/")},
-    "dewaele": {"ad": "Dewaele", "genis": True, "liste": "https://www.dewaele.com/nl/te-koop",
+    "dewaele": {"ad": "Dewaele", "liste": "https://www.dewaele.com/nl/te-koop",
                 "oku": liste_ve_sitemap(
                     r'href="(/nl/te-koop/\d[^"]*-(?P<no>\d+))"',
                     "https://www.dewaele.com/nl/te-koop",
@@ -224,7 +221,7 @@ SITELER = {
                     r"<loc>(https://www\.dewaele\.com/nl/te-koop/\d[^<]*-(?P<no>\d+))</loc>")},
     "immodelaet": {"ad": "Immo De Laet", "liste": "https://www.immodelaet.be/aanbod?te=koop",
                    "oku": immodelaet},
-    "immoscoop": {"ad": "Immoscoop", "genis": True,
+    "immoscoop": {"ad": "Immoscoop",
                   "liste": "https://www.immoscoop.be/zoeken/te-koop/antwerpen", "oku": liste(
                       r'href="(/te-koop/\d{4}-[a-z0-9-]+/(?P<no>[0-9A-Z]+))"',
                       "https://www.immoscoop.be/zoeken/te-koop/antwerpen",

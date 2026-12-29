@@ -20,7 +20,8 @@
     "3960",
     "3965",
     "3971",
-    "3976"
+    "3976",
+    "3980"
    ],
    "hata": 0,
    "uyarildi": false,
@@ -39,7 +40,8 @@
     "3900": 699000,
     "2587": 1699000,
     "3478": 139000,
-    "3948": 280000
+    "3948": 280000,
+    "3980": 259000
    }
   },
   "livitas": {
@@ -456,6 +458,7 @@
     "leuven/appartement/luxueus-penthouse-hartje-leuven",
     "lievegem/grond/halfopen-bouwgrond-groene-omgeving-lievegem",
     "lievegem/grond/open-bouwgrond-landelijke-omgeving-lievegem",
+    "lommel/handelspand/gelijkvloerse-commerciele-ruimte-op-toplocatie-lommel",
     "luik/appartement/gerenoveerd-appartement-met-prachtig-uitzicht",
     "maaseik/huis/volledig-gerenoveerde-halfopen-woning-met-4slpks-te-maaseik",
     "marbais/huis/ruime-villa-met-5-slaapkamers-op-te-frissen",
@@ -466,6 +469,7 @@
     "merksem/appartement/lichtrijk-appartement-op-toplocatie-merksem",
     "mol/huis/ruimte-en-rust-op-een-bijzonder-gunstige-locatie-mol",
     "moorsele/huis/ruime-woning-met-3-slaapkamers-op-een-perceel-van-890-m2",
+    "nieuwpoort/appartement/gerenoveerde-studio-met-zeezicht-nieuwpoort",
     "ninove/huis/woning-met-2-slaapkamers-en-zuidgerichte-tuin",
     "oostduinkerke/appartement/appartement-met-zijdelings-zeezicht-oostduinkerke",
     "oostende/appartement/appartement-met-2-slaapkamer-hartje-oostende-vlak-bij-zee",
@@ -473,6 +477,7 @@
     "oostende/appartement/volledig-gerenoveerd-appartement-oostende",
     "oostende/huis/woning-met-3-slaapkamers-en-handelspand-oostende",
     "oostkamp/appartement/verzorgd-appartement-met-23-slaapkamers-centrum-oostkamp",
+    "passendale/huis/ruime-verder-af-te-werken-woning-met-dubbele-garage-en-tuin",
     "peer/huis/verder-af-te-werken-woning-met-veel-potentieel-op-12a20ca",
     "puurs-sint-amands/huis/open-bebouwing-groene-omgeving-puurs-sint-amands",
     "retie/appartement/prachtig-onderhouden-glv-appartement-met-2-garageboxen",
@@ -757,7 +762,10 @@
     "antwerpen/garage/autostaanplaats-op-uitstekende-ligging": 27000,
     "antwerpen/appartement/appartement-met-panoramisch-uitzicht-op-linkeroever": 311000,
     "antwerpen/appartement/appartement-met-panoramisch-uitzicht-op-linkeroever-0": 375000,
-    "antwerpen/handelspand/commercieel-gelijkvloers-kelderverdieping": 325000
+    "antwerpen/handelspand/commercieel-gelijkvloers-kelderverdieping": 325000,
+    "lommel/handelspand/gelijkvloerse-commerciele-ruimte-op-toplocatie-lommel": 175000,
+    "passendale/huis/ruime-verder-af-te-werken-woning-met-dubbele-garage-en-tuin": 299000,
+    "nieuwpoort/appartement/gerenoveerde-studio-met-zeezicht-nieuwpoort": 345000
    }
   },
   "heylen": {
@@ -3455,7 +3463,17 @@
     "346393": 499000,
     "342348": 235000,
     "342344": 235000,
-    "63134": 1200000
+    "63134": 1200000,
+    "359145": 149000,
+    "352896": 289000,
+    "320485": 325000,
+    "186592": 336000,
+    "186591": 229000,
+    "186585": 299000,
+    "186581": 295000,
+    "359691": 375000,
+    "354966": 225000,
+    "306599": 575000
    }
   },
   "leximmo": {
@@ -3482,7 +3500,7 @@
     "4531972",
     "4534287"
    ],
-   "hata": 0,
+   "hata": 1,
    "uyarildi": false,
    "fiyat": {
     "4531972": 320000,
@@ -3522,7 +3540,7 @@
     "7960843",
     "7975181"
    ],
-   "hata": 0,
+   "hata": 1,
    "uyarildi": false,
    "fiyat": {
     "7975181": 195000,
@@ -3540,6 +3558,7 @@
   },
   "copandi": {
    "gorulen": [
+    "1316",
     "1318",
     "1320",
     "1321",
@@ -3622,7 +3641,8 @@
     "1322": 395000,
     "1321": 350000,
     "1320": 695000,
-    "1318": 459000
+    "1318": 459000,
+    "1316": 285000
    }
   },
   "coprimmo": {
@@ -5714,7 +5734,7 @@
     "94122",
     "96478"
    ],
-   "hata": 0,
+   "hata": 1,
    "uyarildi": false,
    "fiyat": {
     "268587": 525000,
@@ -5869,7 +5889,8 @@
     "1SH41",
     "1SH4F",
     "1SH6D",
-    "1SH6E"
+    "1SH6E",
+    "1SH89"
    ],
    "hata": 0,
    "uyarildi": false,
@@ -5918,7 +5939,8 @@
     "1SGYH": 330000,
     "1SGYD": 295000,
     "1SGYB": 415600,
-    "1SGZS": 339000
+    "1SGZS": 339000,
+    "1SH89": 229000
    }
   },
   "vastgoedchase": {
@@ -5931,6 +5953,7 @@
     "11075",
     "11272",
     "11387",
+    "11388",
     "11389",
     "11457",
     "11478",
@@ -5950,7 +5973,8 @@
     "11272": 295000,
     "11517": 215000,
     "10960": 950000,
-    "10574": 349900
+    "10574": 349900,
+    "11388": 179000
    }
   },
   "jamar": {

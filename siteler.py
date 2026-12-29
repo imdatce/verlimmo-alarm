@@ -147,6 +147,24 @@ def area():
     return sonuc
 
 
+def era():
+    """Stad Antwerpen'in tum sayfalari + tum ulkenin en yeni 3 sayfasi.
+
+    ERA her sayfaya rastgele secilmis eski ilanlar da koyar. Stad listesinin
+    tamami okunmazsa bu eski ilanlar "yeni" sanilir.
+    """
+    desen = r'<article[^>]*\babout="(/nl/te-koop/(?P<no>[^"/]+/[^"/]+/[^"/]+))"'
+    stad = "https://www.era.be/nl/te-koop/antwerpen"
+    ilk = getir(stad)
+    son = max([int(n) for n in re.findall(r"[?&;]page=(\d+)", ilk)] or [1])
+    sonuc = kartlari_oku(ilk, stad, desen)
+    for url in ([f"{stad}?page={n}" for n in range(2, min(son, 12) + 1)]
+                + ["https://www.era.be/nl/te-koop" + s for s in ("", "?page=2", "?page=3")]):
+        for no, bilgi in kartlari_oku(getir(url), url, desen).items():
+            sonuc.setdefault(no, bilgi)
+    return sonuc
+
+
 def immodelaet():
     """Ilan verisi sayfanin icinde JSON olarak durur, en yeni ustte."""
     sayfa = getir("https://www.immodelaet.be/aanbod?te=koop").replace('\\"', '"')
@@ -192,10 +210,7 @@ SITELER = {
         r'href="(https://www\.livitas\.be/[a-z0-9-]*te-koop[a-z0-9-]*/(?P<no>\d+)/)"',
         "https://www.livitas.be/ons-aanbod/", "https://www.livitas.be/ons-aanbod/pagina-2/")},
     "area": {"ad": "Area", "liste": "https://www.area.be/nl/te-koop/", "oku": area},
-    "era": {"ad": "ERA", "liste": "https://www.era.be/nl/te-koop", "oku": liste(
-        r'<article[^>]*\babout="(/nl/te-koop/(?P<no>[^"/]+/[^"/]+/[^"/]+))"',
-        "https://www.era.be/nl/te-koop/antwerpen", "https://www.era.be/nl/te-koop",
-        "https://www.era.be/nl/te-koop?page=2", "https://www.era.be/nl/te-koop?page=3")},
+    "era": {"ad": "ERA", "liste": "https://www.era.be/nl/te-koop", "oku": era},
     "heylen": {"ad": "Heylen", "liste": "https://www.heylenvastgoed.be/kopen",
                "oku": liste_ve_sitemap(
                    r'href="(/kopen/[a-z0-9-]+-te-koop-[^"/]*/(?P<no>\d+))"',

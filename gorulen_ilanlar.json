@@ -5945,7 +5945,23 @@
     "1SH6E",
     "1SH89",
     "1SHA8",
-    "1SHAB"
+    "1SHAB",
+    "1SHBZ",
+    "1SHCE",
+    "1SHCT",
+    "1SHCX",
+    "1SHCZ",
+    "1SHD1",
+    "1SHD2",
+    "1SHD3",
+    "1SHD4",
+    "1SHD7",
+    "1SHDC",
+    "1SHDE",
+    "1SHF6",
+    "1SHFI",
+    "1SHFO",
+    "1SHGW"
    ],
    "hata": 0,
    "uyarildi": false,
@@ -5997,7 +6013,16 @@
     "1SGZS": 339000,
     "1SH89": 229000,
     "1SHAB": 198000,
-    "1SHA8": 319000
+    "1SHA8": 319000,
+    "1SHGW": 595000,
+    "1SHFO": 299000,
+    "1SHFI": 299000,
+    "1SHF6": 349000,
+    "1SHDE": 475000,
+    "1SHDC": 179000,
+    "1SHCT": 259000,
+    "1SHCE": 35000,
+    "1SHBZ": 384000
    }
   },
   "vastgoedchase": {

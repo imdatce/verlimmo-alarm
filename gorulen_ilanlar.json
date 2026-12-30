@@ -61,7 +61,8 @@
     "7956310",
     "7959687",
     "7983759",
-    "7984197"
+    "7984197",
+    "7989421"
    ],
    "hata": 0,
    "uyarildi": false,
@@ -81,7 +82,8 @@
     "7712770": 449900,
     "7712766": 349900,
     "7535793": 299999,
-    "7286890": 159990
+    "7286890": 159990,
+    "7989421": 359900
    }
   },
   "area": {
@@ -423,6 +425,7 @@
     "deurne/kantoor/instapklaar-kantoor-op-commerciele-zichtlocatie",
     "diest/appartement/instapklaar-appartement-met-tuin-centrum-diest",
     "durbuy/appartement/appartement-a-vendre-a-durbuy",
+    "eigenbrakel/appartement/lichtrijk-appartement-met-1-slaapkamer",
     "eigenbrakel/grond/lot-1-prachtige-bouwgrond-van-7956-m2-braine-lalleud",
     "eigenbrakel/grond/prachtige-bouwgrond-van-790-m2-braine-lalleud",
     "eigenbrakel/huis/authentiek-herenhuis-met-ruime-volumes-tuin-en-garage",
@@ -450,6 +453,7 @@
     "hofstade/huis/architecturale-en-lichtrijke-halfopen-bebouwing-hofstade",
     "hotton/huis/te-renoveren-schuren-bouwgrond-hotton",
     "hulste/huis/prachtige-alleenstaande-woning-met-verzicht-op-1018-m2",
+    "ingelmunster/appartement/instapklaar-appartement-het-centrum-van-ingelmunster",
     "izegem/appartement/2-slaapkamer-appartement-met-terras-centrum-izegem",
     "kessel-lo/handelspand/01569335",
     "kessel-lo/huis/zichtbaar-handelspand-met-woonst-leuven",
@@ -498,6 +502,7 @@
     "ukkel/appartement/appartement-met-2-slaapkamers-te-koop-ukkel-1",
     "veurne/garage/garagebox-te-koop-het-centrum-van-veurne",
     "veurne/huis/ruime-woning-met-garage-het-centrum-van-veurne",
+    "veurne/huis/te-renoveren-halfopen-bebouwing-veurne",
     "waasmunster/huis/ruime-en-instapklare-woning-met-buitenruimte-waasmunster",
     "waregem/appartement/een-slaapkamer-appartement-te-koop-waregem-0",
     "waregem/huis/gezinswoning-te-renoveren-waregem-met-drie-slaapkamers",
@@ -769,7 +774,10 @@
     "passendale/huis/ruime-verder-af-te-werken-woning-met-dubbele-garage-en-tuin": 299000,
     "nieuwpoort/appartement/gerenoveerde-studio-met-zeezicht-nieuwpoort": 345000,
     "veurne/garage/garagebox-te-koop-het-centrum-van-veurne": 34900,
-    "dadizele/huis/instapklare-woning-met-5-slaapkamers-en-landelijk-verzicht": 299000
+    "dadizele/huis/instapklare-woning-met-5-slaapkamers-en-landelijk-verzicht": 299000,
+    "ingelmunster/appartement/instapklaar-appartement-het-centrum-van-ingelmunster": 249900,
+    "veurne/huis/te-renoveren-halfopen-bebouwing-veurne": 227000,
+    "eigenbrakel/appartement/lichtrijk-appartement-met-1-slaapkamer": 189000
    }
   },
   "heylen": {
@@ -1728,6 +1736,7 @@
     "297163",
     "297179",
     "297226",
+    "297240",
     "297290",
     "297477",
     "297483",
@@ -3293,6 +3302,7 @@
     "362472",
     "362474",
     "362475",
+    "362490",
     "362507",
     "362562",
     "362593",
@@ -3316,6 +3326,7 @@
     "366560",
     "366770",
     "366771",
+    "366863",
     "367034",
     "367217",
     "38214",
@@ -3491,7 +3502,13 @@
     "315756": 217500,
     "329434": 159000,
     "352154": 189000,
-    "364086": 595000
+    "364086": 595000,
+    "366863": 37000,
+    "314742": 16000,
+    "362490": 139000,
+    "330632": 279000,
+    "338317": 23000,
+    "297240": 325000
    }
   },
   "leximmo": {
@@ -3617,7 +3634,8 @@
     "1414",
     "1415",
     "1417",
-    "1418"
+    "1418",
+    "1419"
    ],
    "hata": 0,
    "uyarildi": false,
@@ -3660,7 +3678,8 @@
     "1321": 350000,
     "1320": 695000,
     "1318": 459000,
-    "1316": 285000
+    "1316": 285000,
+    "1419": 469000
    }
   },
   "coprimmo": {
@@ -4107,6 +4126,7 @@
     "227786",
     "227805",
     "227938",
+    "227951",
     "228015",
     "228120",
     "228144",
@@ -5346,6 +5366,7 @@
     "267601",
     "267686",
     "267709",
+    "267728",
     "267749",
     "267751",
     "267823",
@@ -5581,6 +5602,7 @@
     "272251",
     "272312",
     "272388",
+    "272492",
     "272529",
     "272530",
     "272541",
@@ -5688,6 +5710,7 @@
     "275006",
     "275013",
     "275092",
+    "275096",
     "275119",
     "275129",
     "275156",
@@ -5754,6 +5777,7 @@
     "79770",
     "81749",
     "81897",
+    "81899",
     "81918",
     "82019",
     "82062",
@@ -5829,7 +5853,14 @@
     "275224": 299000,
     "263367": 179000,
     "81897": 436500,
-    "81918": 342900
+    "81918": 342900,
+    "256041": 849000,
+    "259565": 369000,
+    "199571": 650000,
+    "81899": 314662,
+    "272492": 439000,
+    "267728": 385000,
+    "275096": 295000
    }
   },
   "immodelaet": {
@@ -5975,7 +6006,8 @@
     "1SHHS",
     "1SHHX",
     "1SHID",
-    "1SHJ0"
+    "1SHJ0",
+    "1SHN6"
    ],
    "hata": 0,
    "uyarildi": false,
@@ -6053,7 +6085,8 @@
     "1SHD3": 635000,
     "1SHD1": 265000,
     "1SHCZ": 255000,
-    "1SHCX": 15000
+    "1SHCX": 15000,
+    "1SHN6": 369000
    }
   },
   "vastgoedchase": {

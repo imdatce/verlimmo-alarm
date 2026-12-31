@@ -3577,7 +3577,7 @@
     "7960843",
     "7975181"
    ],
-   "hata": 0,
+   "hata": 1,
    "uyarildi": false,
    "fiyat": {
     "7975181": 195000,
@@ -5796,7 +5796,7 @@
     "94122",
     "96478"
    ],
-   "hata": 0,
+   "hata": 1,
    "uyarildi": false,
    "fiyat": {
     "268587": 525000,
@@ -6009,7 +6009,23 @@
     "1SHHX",
     "1SHID",
     "1SHJ0",
-    "1SHN6"
+    "1SHJ1",
+    "1SHN6",
+    "1SHOX",
+    "1SHPC",
+    "1SHPM",
+    "1SHPN",
+    "1SHPX",
+    "1SHPY",
+    "1SHPZ",
+    "1SHQG",
+    "1SHW4",
+    "1SHWN",
+    "1SHWQ",
+    "1SHWW",
+    "1SHWY",
+    "1SHX2",
+    "1SHXI"
    ],
    "hata": 0,
    "uyarildi": false,
@@ -6088,7 +6104,13 @@
     "1SHD1": 265000,
     "1SHCZ": 255000,
     "1SHCX": 15000,
-    "1SHN6": 369000
+    "1SHN6": 369000,
+    "1SHJ1": 499000,
+    "1SHX2": 45000,
+    "1SHWW": 135000,
+    "1SHPZ": 245000,
+    "1SHPY": 279000,
+    "1SHPX": 267500
    }
   },
   "vastgoedchase": {

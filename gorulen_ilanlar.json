@@ -435,6 +435,8 @@
     "erezee/huis/gelijkvloerse-vakantiewoning-voor-6-personen-erezee",
     "flemalle-haute/huis/maison-3-facades-3-chambres-jardin-et-garage",
     "fleron/handelspand/741-m2-hartje-fleron-een-pand-eindeloos-veel-mogelijk",
+    "geluwe/appartement/handelspand-met-appartement-staanplaatsen-en-garages",
+    "geluwe/handelspand/handelspand-met-appartement-staanplaatsen-en-garages",
     "hamme/huis/charmante-woning-groene-omgeving-hamme",
     "hamont-achel/huis/villa-te-koop-achel-met-kangoeroewoning",
     "hannut/handelspand/ensemble-immobilier-commercial-avec-vastes-entrepots-et-loge",
@@ -461,6 +463,7 @@
     "kessel-lo/handelspand/01569335",
     "kessel-lo/huis/zichtbaar-handelspand-met-woonst-leuven",
     "knokke-heist/appartement/appartement-met-2-slaapkamers-te-koop-knokke",
+    "knokke-heist/appartement/instapklaar-appartement-met-garageoptie-te-koop-knokke",
     "koksijde/handelspand/handelspand-te-koop-hartje-koksijde-bad",
     "kruisem/huis/instapklare-woning-te-koop-kruisem-met-epc-a",
     "leuven/appartement/luxueus-penthouse-hartje-leuven",
@@ -488,6 +491,7 @@
     "passendale/huis/ruime-verder-af-te-werken-woning-met-dubbele-garage-en-tuin",
     "peer/huis/verder-af-te-werken-woning-met-veel-potentieel-op-12a20ca",
     "peer/huis/woning-te-koop-peer-3-slaapkamers",
+    "pelt/appartement/appartement-te-koop-centrum-pelt-3-slaapkamers",
     "puurs-sint-amands/huis/open-bebouwing-groene-omgeving-puurs-sint-amands",
     "retie/appartement/prachtig-onderhouden-glv-appartement-met-2-garageboxen",
     "roeselare/appartement/2-slaapkamer-appartement-te-koop-roeselare",
@@ -511,9 +515,11 @@
     "waregem/appartement/een-slaapkamer-appartement-te-koop-waregem-0",
     "waregem/huis/gezinswoning-te-renoveren-waregem-met-drie-slaapkamers",
     "wenduine/appartement/lichtrijk-hoekappartement-te-koop-wenduine-0",
+    "wervik/huis/volledig-gerenoveerde-woning-2015-met-3-slaapkamers",
     "wervik/huis/wervik-gerenoveerde-woning-met-4-slaapkamersruime-garage",
     "wervik/huis/wervik-instapklare-moderne-woning-met-tuin",
     "westende/appartement/moderne-investeringsstudio-westende-met-533-rendement",
+    "westende/appartement/prachtig-penthouse-met-2-ruime-terrassen-westende-bad",
     "westende/appartement/zaterdag-2612-openhuis-van-11u-tot-12u-vrije-toegang",
     "westende/huis/gerenoveerde-woning-met-grote-tuin-te-koop-westende-dorp",
     "wilrijk/appartement/appartement-nabij-antwerpen",
@@ -784,7 +790,13 @@
     "eigenbrakel/appartement/lichtrijk-appartement-met-1-slaapkamer": 189000,
     "houffalize/huis/woning-met-3-slaapkamers-en-garage-houffalize": 449000,
     "hamont-achel/huis/villa-te-koop-achel-met-kangoeroewoning": 649000,
-    "peer/huis/woning-te-koop-peer-3-slaapkamers": 248500
+    "peer/huis/woning-te-koop-peer-3-slaapkamers": 248500,
+    "pelt/appartement/appartement-te-koop-centrum-pelt-3-slaapkamers": 299000,
+    "knokke-heist/appartement/instapklaar-appartement-met-garageoptie-te-koop-knokke": 392000,
+    "wervik/huis/volledig-gerenoveerde-woning-2015-met-3-slaapkamers": 240000,
+    "geluwe/handelspand/handelspand-met-appartement-staanplaatsen-en-garages": 300000,
+    "geluwe/appartement/handelspand-met-appartement-staanplaatsen-en-garages": 300000,
+    "westende/appartement/prachtig-penthouse-met-2-ruime-terrassen-westende-bad": 399000
    }
   },
   "heylen": {
@@ -3241,6 +3253,7 @@
     "359023",
     "359042",
     "359046",
+    "359048",
     "359049",
     "359054",
     "359055",
@@ -3521,7 +3534,16 @@
     "297240": 325000,
     "360530": 299000,
     "359046": 419000,
-    "366785": 234000
+    "366785": 234000,
+    "296673": 379000,
+    "359048": 129000,
+    "301337": 299000,
+    "334091": 510328,
+    "269459": 125723,
+    "269456": 192387,
+    "269458": 192218,
+    "323869": 389000,
+    "336859": 235000
    }
   },
   "leximmo": {
@@ -3588,7 +3610,7 @@
     "7960843",
     "7975181"
    ],
-   "hata": 2,
+   "hata": 0,
    "uyarildi": false,
    "fiyat": {
     "7975181": 195000,
@@ -3606,6 +3628,7 @@
   },
   "copandi": {
    "gorulen": [
+    "1312",
     "1316",
     "1318",
     "1320",
@@ -3692,7 +3715,8 @@
     "1320": 695000,
     "1318": 459000,
     "1316": 285000,
-    "1419": 469000
+    "1419": 469000,
+    "1312": 469000
    }
   },
   "coprimmo": {
@@ -4233,6 +4257,8 @@
     "233179",
     "233208",
     "233290",
+    "233337",
+    "233342",
     "233406",
     "233411",
     "233486",
@@ -4994,6 +5020,7 @@
     "259552",
     "259565",
     "259578",
+    "259628",
     "259642",
     "259643",
     "259648",
@@ -5807,7 +5834,7 @@
     "94122",
     "96478"
    ],
-   "hata": 2,
+   "hata": 0,
    "uyarildi": false,
    "fiyat": {
     "268587": 525000,
@@ -5873,7 +5900,15 @@
     "81899": 314662,
     "272492": 439000,
     "267728": 385000,
-    "275096": 295000
+    "275096": 295000,
+    "233337": 295000,
+    "233342": 335000,
+    "265615": 325000,
+    "259628": 399000,
+    "254338": 355000,
+    "237924": 950000,
+    "269767": 339000,
+    "239311": 899000
    }
   },
   "immodelaet": {
@@ -6036,7 +6071,9 @@
     "1SHWW",
     "1SHWY",
     "1SHX2",
-    "1SHXI"
+    "1SHXI",
+    "1SHYY",
+    "1SHZ9"
    ],
    "hata": 0,
    "uyarildi": false,
@@ -6124,7 +6161,8 @@
     "1SHPX": 267500,
     "1SHWQ": 135000,
     "1SHPM": 325000,
-    "1SHOX": 565000
+    "1SHOX": 565000,
+    "1SHZ9": 245000
    }
   },
   "vastgoedchase": {

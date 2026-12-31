@@ -41,7 +41,8 @@
     "2587": 1699000,
     "3478": 139000,
     "3948": 280000,
-    "3980": 259000
+    "3980": 259000,
+    "3943": 699000
    }
   },
   "livitas": {
@@ -435,6 +436,7 @@
     "flemalle-haute/huis/maison-3-facades-3-chambres-jardin-et-garage",
     "fleron/handelspand/741-m2-hartje-fleron-een-pand-eindeloos-veel-mogelijk",
     "hamme/huis/charmante-woning-groene-omgeving-hamme",
+    "hamont-achel/huis/villa-te-koop-achel-met-kangoeroewoning",
     "hannut/handelspand/ensemble-immobilier-commercial-avec-vastes-entrepots-et-loge",
     "hannut/opbrengsteigendom/ensemble-immobilier-commercial-avec-vastes-entrepots-et-loge",
     "hasselt/garage/afgesloten-garagebox-hasselt",
@@ -485,6 +487,7 @@
     "oostkamp/appartement/verzorgd-appartement-met-23-slaapkamers-centrum-oostkamp",
     "passendale/huis/ruime-verder-af-te-werken-woning-met-dubbele-garage-en-tuin",
     "peer/huis/verder-af-te-werken-woning-met-veel-potentieel-op-12a20ca",
+    "peer/huis/woning-te-koop-peer-3-slaapkamers",
     "puurs-sint-amands/huis/open-bebouwing-groene-omgeving-puurs-sint-amands",
     "retie/appartement/prachtig-onderhouden-glv-appartement-met-2-garageboxen",
     "roeselare/appartement/2-slaapkamer-appartement-te-koop-roeselare",
@@ -779,7 +782,9 @@
     "ingelmunster/appartement/instapklaar-appartement-het-centrum-van-ingelmunster": 249900,
     "veurne/huis/te-renoveren-halfopen-bebouwing-veurne": 227000,
     "eigenbrakel/appartement/lichtrijk-appartement-met-1-slaapkamer": 189000,
-    "houffalize/huis/woning-met-3-slaapkamers-en-garage-houffalize": 449000
+    "houffalize/huis/woning-met-3-slaapkamers-en-garage-houffalize": 449000,
+    "hamont-achel/huis/villa-te-koop-achel-met-kangoeroewoning": 649000,
+    "peer/huis/woning-te-koop-peer-3-slaapkamers": 248500
    }
   },
   "heylen": {
@@ -3235,6 +3240,7 @@
     "358954",
     "359023",
     "359042",
+    "359046",
     "359049",
     "359054",
     "359055",
@@ -3295,6 +3301,7 @@
     "360465",
     "360527",
     "360528",
+    "360530",
     "360701",
     "360722",
     "361230",
@@ -3328,6 +3335,7 @@
     "366560",
     "366770",
     "366771",
+    "366785",
     "366863",
     "367034",
     "367217",
@@ -3510,7 +3518,10 @@
     "362490": 139000,
     "330632": 279000,
     "338317": 23000,
-    "297240": 325000
+    "297240": 325000,
+    "360530": 299000,
+    "359046": 419000,
+    "366785": 234000
    }
   },
   "leximmo": {
@@ -3577,7 +3588,7 @@
     "7960843",
     "7975181"
    ],
-   "hata": 1,
+   "hata": 2,
    "uyarildi": false,
    "fiyat": {
     "7975181": 195000,
@@ -5796,7 +5807,7 @@
     "94122",
     "96478"
    ],
-   "hata": 1,
+   "hata": 2,
    "uyarildi": false,
    "fiyat": {
     "268587": 525000,
@@ -6110,7 +6121,10 @@
     "1SHWW": 135000,
     "1SHPZ": 245000,
     "1SHPY": 279000,
-    "1SHPX": 267500
+    "1SHPX": 267500,
+    "1SHWQ": 135000,
+    "1SHPM": 325000,
+    "1SHOX": 565000
    }
   },
   "vastgoedchase": {
@@ -6297,7 +6311,7 @@
     "handelshuis-met-karakter-vlak-bij-de-meir-2": 395000,
     "groen-om-de-hoek-de-stad-aan-je-voeten": 279000,
     "handelshuis-met-een-uitzicht-om-verliefd-op-te-worden": 599000,
-    "ruime-woning-met-tuin-en-garage": 439000,
+    "ruime-woning-met-tuin-en-garage": 399000,
     "ruime-bel-etage-met-3-slaapkamers-2": 349000,
     "ruime-half-open-woning-in-de-rustige-moederhoeve-wijk-van-lint": 399000,
     "ondergrondse-autostaanplaats-te-antwerpen-noord-2": 18000,

@@ -437,6 +437,7 @@
     "fleron/handelspand/741-m2-hartje-fleron-een-pand-eindeloos-veel-mogelijk",
     "geluwe/appartement/handelspand-met-appartement-staanplaatsen-en-garages",
     "geluwe/handelspand/handelspand-met-appartement-staanplaatsen-en-garages",
+    "genk/appartement/recent-gerenoveerd-appartement-nabij-kattevennen",
     "hamme/huis/charmante-woning-groene-omgeving-hamme",
     "hamont-achel/huis/villa-te-koop-achel-met-kangoeroewoning",
     "hannut/handelspand/ensemble-immobilier-commercial-avec-vastes-entrepots-et-loge",
@@ -796,7 +797,8 @@
     "wervik/huis/volledig-gerenoveerde-woning-2015-met-3-slaapkamers": 240000,
     "geluwe/handelspand/handelspand-met-appartement-staanplaatsen-en-garages": 300000,
     "geluwe/appartement/handelspand-met-appartement-staanplaatsen-en-garages": 300000,
-    "westende/appartement/prachtig-penthouse-met-2-ruime-terrassen-westende-bad": 399000
+    "westende/appartement/prachtig-penthouse-met-2-ruime-terrassen-westende-bad": 399000,
+    "genk/appartement/recent-gerenoveerd-appartement-nabij-kattevennen": 230000
    }
   },
   "heylen": {
@@ -3553,6 +3555,7 @@
     "4471127",
     "4476416",
     "4485146",
+    "4499229",
     "4501042",
     "4501158",
     "4503213",
@@ -6073,7 +6076,11 @@
     "1SHX2",
     "1SHXI",
     "1SHYY",
-    "1SHZ9"
+    "1SHZ9",
+    "1SI01",
+    "1SI02",
+    "1SI0C",
+    "1SI0D"
    ],
    "hata": 0,
    "uyarildi": false,
@@ -6162,7 +6169,19 @@
     "1SHWQ": 135000,
     "1SHPM": 325000,
     "1SHOX": 565000,
-    "1SHZ9": 245000
+    "1SHZ9": 245000,
+    "1SI0D": 225000,
+    "1SI0C": 285000,
+    "1SI02": 895000,
+    "1SI01": 489000,
+    "1SHYY": 179000,
+    "1SHXI": 339000,
+    "1SHWY": 227000,
+    "1SHWN": 795000,
+    "1SHW4": 359900,
+    "1SHQG": 335000,
+    "1SHPN": 699900,
+    "1SHPC": 389000
    }
   },
   "vastgoedchase": {

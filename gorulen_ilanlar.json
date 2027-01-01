@@ -402,6 +402,11 @@
     "bornem/huis/halfopen-woning-groene-omgeving-bornem",
     "borsbeek/appartement/gerenoveerd-appartement-residentieel-borsbeek",
     "bree/appartement/tof-instapklaar-appartement-nabij-bree-centrum",
+    "brussel/appartement/appartement-met-1-slaapkamer-te-koop-brussel-5",
+    "brussel/appartement/appartement-met-2-slaapkamers-te-koop-brussel-3",
+    "brussel/appartement/kot-te-koop-brussel",
+    "brussel/huis/huis-met-6-slaapkamers-te-koop-brussel",
+    "brussel/opbrengsteigendom/opbrengsteigendom-te-koop-brussel",
     "buggenhout/huis/ruime-woning-met-zuidgerichte-tuin-buggenhout",
     "dadizele/huis/instapklare-woning-met-5-slaapkamers-en-landelijk-verzicht",
     "de-haan/appartement/vakantie-appartement-te-koop-met-2-slaapkamers-de-haan-0",
@@ -461,6 +466,7 @@
     "hulste/huis/prachtige-alleenstaande-woning-met-verzicht-op-1018-m2",
     "ingelmunster/appartement/instapklaar-appartement-het-centrum-van-ingelmunster",
     "izegem/appartement/2-slaapkamer-appartement-met-terras-centrum-izegem",
+    "kasteelbrakel/huis/kangoeroewoning-prachtig-uitzicht-over-de-velden",
     "kessel-lo/handelspand/01569335",
     "kessel-lo/huis/zichtbaar-handelspand-met-woonst-leuven",
     "knokke-heist/appartement/appartement-met-2-slaapkamers-te-koop-knokke",
@@ -499,6 +505,7 @@
     "seraing/huis/maison-4-chambres-peb-c-a-seraing",
     "seraing/huis/maison-renovee-4-chambres-de-150-m2-a-seraing",
     "sint-eloois-vijve/huis/instapklare-woning-met-tuin-en-garage-sint-eloois-vijve",
+    "sint-gillis/huis/huis-met-5-slaapkamers-te-koop-sint-gillis-0",
     "sint-katelijne-waver/huis/halfopen-bebouwing-met-3-slaapkamers-sint-katelijne-waver",
     "sint-lambrechts-woluwe/appartement/appartement-met-1-slaapkamer-op-de-14e-verdieping-met",
     "sint-lambrechts-woluwe/appartement/penthouse-3-slpk-terras-vrij-zicht",
@@ -798,7 +805,14 @@
     "geluwe/handelspand/handelspand-met-appartement-staanplaatsen-en-garages": 300000,
     "geluwe/appartement/handelspand-met-appartement-staanplaatsen-en-garages": 300000,
     "westende/appartement/prachtig-penthouse-met-2-ruime-terrassen-westende-bad": 399000,
-    "genk/appartement/recent-gerenoveerd-appartement-nabij-kattevennen": 230000
+    "genk/appartement/recent-gerenoveerd-appartement-nabij-kattevennen": 230000,
+    "brussel/appartement/appartement-met-1-slaapkamer-te-koop-brussel-5": 350000,
+    "sint-gillis/huis/huis-met-5-slaapkamers-te-koop-sint-gillis-0": 445000,
+    "brussel/opbrengsteigendom/opbrengsteigendom-te-koop-brussel": 525000,
+    "brussel/appartement/kot-te-koop-brussel": 169000,
+    "kasteelbrakel/huis/kangoeroewoning-prachtig-uitzicht-over-de-velden": 315000,
+    "brussel/huis/huis-met-6-slaapkamers-te-koop-brussel": 985000,
+    "brussel/appartement/appartement-met-2-slaapkamers-te-koop-brussel-3": 270000
    }
   },
   "heylen": {
@@ -6080,7 +6094,16 @@
     "1SI01",
     "1SI02",
     "1SI0C",
-    "1SI0D"
+    "1SI0D",
+    "1SI0I",
+    "1SI11",
+    "1SI16",
+    "1SI1E",
+    "1SI2F",
+    "1SI2G",
+    "1SI2H",
+    "1SI2I",
+    "1SI2J"
    ],
    "hata": 0,
    "uyarildi": false,
@@ -6161,7 +6184,7 @@
     "1SHCX": 15000,
     "1SHN6": 369000,
     "1SHJ1": 499000,
-    "1SHX2": 45000,
+    "1SHX2": 42000,
     "1SHWW": 135000,
     "1SHPZ": 245000,
     "1SHPY": 279000,
@@ -6181,7 +6204,16 @@
     "1SHW4": 359900,
     "1SHQG": 335000,
     "1SHPN": 699900,
-    "1SHPC": 389000
+    "1SHPC": 389000,
+    "1SI2J": 639000,
+    "1SI2H": 215000,
+    "1SI2I": 435000,
+    "1SI2G": 499000,
+    "1SI2F": 399000,
+    "1SI1E": 299000,
+    "1SI11": 219900,
+    "1SI0I": 259000,
+    "1SI16": 324900
    }
   },
   "vastgoedchase": {

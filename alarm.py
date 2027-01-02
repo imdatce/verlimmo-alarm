@@ -75,8 +75,8 @@ def postcode_uygun(kod, kural):
 
 TIP_KELIMELERI = {
     "huis": r"huis|huizen|woning|villa|bungalow|hoeve|bel-etage|cottage|chalet|boerderij",
-    "appartement": r"appartement|\bapp\b|studio|penthouse|duplex|triplex|loft|flat|gelijkvloers|"
-                   r"verdieping|assistentie",
+    "appartement": r"appartement|benedenwoning|bovenwoning|\bapp\b|studio|penthouse|duplex|triplex|loft|flat|gelijkvloers|"
+                   r"verdieping|assistentie|studentenk|\bkot\b",
     "diger": r"garage|parking|staanplaats|berging|grond|perceel|kantoor|handel|winkel|commercieel|"
              r"industrie|bedrijf|loods|magazijn|horeca|kmo|opbrengst|investering",
 }
@@ -92,12 +92,19 @@ def tip_bul(ilan):
     resmi = re.search(r"/([a-z-]+?)(?:/|-te-koop|-te-|-in-)", re.sub(r"^/(?:nl/)?(?:te-koop|kopen|aanbod/te-koop)"
                       r"(?:/[a-z0-9()-]+(?=/[a-z]+/))?", "", yol))
     adaylar = [" ".join(re.findall(r"- ([a-z]+) -", ilan["adres"].lower())),
-               resmi.group(1) if resmi else "", ilan["baslik"].lower(), yol]
+               resmi.group(1) if resmi else "", ilan["baslik"].lower(), yol,
+               ilan.get("sayfa_basligi", "").lower()]
     for metin in adaylar:
         ilkler = [(m.start(), tip) for tip, desen in TIP_KELIMELERI.items()
                   if (m := re.search(desen, metin))]
         if ilkler:
             return min(ilkler)[1]
+    # Tip yazmiyor (Provas, Sinjoor): "Kroonstraat 180/101", "32D bus 101" appartement adresidir
+    sayfa = ilan.get("sayfa", "")
+    if re.search(r"\d\w?\s*(?:/\s*\d{3}|bus \d)", f"{ilan['adres']} {sayfa[:600]}"):
+        return "appartement"
+    if sayfa and not re.search(r"huis|woning", sayfa, re.I) and re.search(r"appartement", sayfa, re.I):
+        return "appartement"
     return None
 
 
@@ -105,7 +112,9 @@ def uygun(ilan, ayar):
     """Bilinmeyen bilgi ilani elemez: kacirmaktansa fazla bildirmek daha iyi."""
     asgari, azami = ayar.get("en_dusuk_fiyat"), ayar.get("en_yuksek_fiyat")
     fiyat, asgari_oda = ilan["fiyat"], ayar.get("en_az_slaapkamer")
-    return (postcode_uygun(ilan["postcode"], ayar.get("postcode"))
+    return (not ilan.get("satildi")
+            and not (ilan.get("bolge_disi") and ayar.get("postcode"))
+            and postcode_uygun(ilan["postcode"], ayar.get("postcode"))
             and not (asgari and fiyat and fiyat < asgari)
             and not (azami and fiyat and fiyat > azami)
             and not (asgari_oda and ilan["slaapkamer"] and ilan["slaapkamer"] < asgari_oda)

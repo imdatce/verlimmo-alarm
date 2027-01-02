@@ -172,5 +172,36 @@ class Okuma(unittest.TestCase):
         self.assertIsNone(self.kart("<b>Verkocht</b><b>2170 Merksem</b>"))
 
 
+class YeniSiteler(unittest.TestCase):
+    def test_gemeente_postcode(self):
+        for ad, kod in (("Sint-Job-in-'t-Goor", 2960), ("mechelen-hombeek", 2811), ("BOOM", 2850),
+                        ("kessel-lo", None), ("maarkedal", None), ("halle", None)):
+            self.assertEqual(siteler.gemeente_postcode(ad), kod, ad)
+
+    def test_fiyat_baglantidan_once_yazilirsa_karismaz(self):
+        sayfa = "".join(f'<div class="kart"><p>€ {f}.000</p><a href="/p/{n}">Huis {n}</a></div>'
+                        for n, f in ((1, 300), (2, 400)))
+        r = siteler.kartlari_oku(sayfa, "https://x.be", r'href="(/p/(?P<no>\d+))"', kart='<div class="kart"')
+        self.assertEqual({n: i["fiyat"] for n, i in r.items()}, {"1": 300000, "2": 400000})
+
+    def test_gemeente_adindan_bolge(self):
+        sayfa = ('<a href="/p/1">huis te Mol € 300.000</a><p>huis te Mol</p>'
+                 '<a href="/p/2">x</a><p>huis te Hamme</p><p>€ 300.000</p>')
+        r = siteler.kartlari_oku(sayfa, "https://x.be", r'href="(/p/(?P<no>\d+))"', yerli=True)
+        self.assertEqual((r["1"]["postcode"], r["2"]["postcode"], r["2"]["yer"]), (2400, None, "hamme"))
+        ayar = {"postcode": "2000-2999"}
+        for govde, beklenen in (("Dorp 1, 9220 Hamme", False), ("Dorp 1, 2150 Hamme", True), ("Hamme", False)):
+            with mock.patch.object(siteler, "getir", lambda u: f"<body><p>{govde}</p></body>"):
+                self.assertEqual(alarm.uygun(siteler.ayrinti_ekle(r["2"]), ayar), beklenen, govde)
+
+    def test_menu_ve_harita_tuin_sayilmaz(self):
+        for govde in ("op uw maat</a><a>Huis met tuin</a><a>Huis", "4.474443</b><b>Rozentuin</b><b>", "Speeltuin"):
+            with mock.patch.object(siteler, "getir", lambda u: f"<body><a>{govde}</a></body>"):
+                self.assertIsNone(siteler.ayrinti_ekle(ilan("1"))["tuin"], govde)
+
+    def test_bus_numarasi_appartement(self):
+        i = dict(ilan("1"), baslik="Wonen in BOHO", url="https://x.be/1", adres="Kroonstraat 180/101, 2140 Borgerhout")
+        self.assertEqual(alarm.tip_bul(i), "appartement")
+
 if __name__ == "__main__":
     unittest.main()

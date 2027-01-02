@@ -1,8 +1,8 @@
 # Emlak ilan alarmı
 
-**Takip edilen siteler (14):** Verlimmo, Livitas, Area, ERA, Heylen, Leximmo, Meeusen, Copandi, Coprimmo, Dewaele, Immo De Laet, Immoscoop, Vastgoed Chase, Jamar.
+**Takip edilen siteler (34):** Verlimmo, Livitas, Area, ERA, Heylen, Leximmo, Meeusen, Copandi, Coprimmo, Dewaele, Immo De Laet, Immoscoop, Vastgoed Chase, Jamar, Ikoon, Janssen en Janssen, Van Hoof, Via Sofie, Mondo, Immo C&S, Hans Immo, Van Reeth, Markasa, Arcasa, Walls, Home4You, Sinjoor, City Immo Group, Resa, Provas, Wolf, Verlat, Domus Immobilien, Century 21 (sadece huizen in provincie Antwerpen).
 
-**Eklenmeyenler:** Zimmo, Immopoint ve Vastgoed03 bu tür programlara izin vermiyor. Bu sitelerde sitenin kendi e-posta alarmını kullan.
+**Eklenmeyenler:** Zimmo, Immopoint, Vastgoed03 ve De Boer & Partners bu tür programlara izin vermiyor. Immogy ilanlarını sadece tarayıcıda yüklüyor. Bu sitelerde sitenin kendi e-posta alarmını kullan.
 
 ## Filtre: `ayarlar.json`
 | Ayar | Anlamı | Örnek |

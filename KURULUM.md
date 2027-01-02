@@ -28,6 +28,7 @@
 - Konu adı depoda yer almaz. `NTFY_TOPIC` adlı bir GitHub Secret olarak saklanır.
 - Depo **public** olmalı: private depolarda aylık ücretsiz dakika bu sıklıkta kontrole yetmez.
 - GitHub zamanı garanti etmez. Aralık 2026'da çalışmalar arasında 4–11 saat geçtiği görüldü.
+- Bu yüzden cron-job.org'daki "Emlak alarm" kaydı iş akışını 30 dakikada bir başlatır. Kullandığı GitHub token'ı (`emlak-alarm`) 2 Ocak 2028'de biter; o zaman yenisi oluşturulup cron-job.org'daki `Authorization` satırına yazılmalı.
 - Depoda 60 gün hiç commit olmazsa GitHub zamanlamayı durdurur. Bu olursa Actions sekmesinden yeniden etkinleştirmek gerekir.
 - Elle çalıştırmak için: Actions → "Emlak ilan kontrolu" → Run workflow.
 

@@ -1,7 +1,7 @@
 {
  "postcode": "2000-2999",
- "en_dusuk_fiyat": 250000,
- "en_yuksek_fiyat": 375000,
+ "en_dusuk_fiyat": 270000,
+ "en_yuksek_fiyat": 380000,
  "en_az_slaapkamer": null,
  "tipler": ["huis"],
  "tuin_gerekli": true

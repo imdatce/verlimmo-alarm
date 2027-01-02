@@ -66,7 +66,7 @@
     "7984197",
     "7989421"
    ],
-   "hata": 0,
+   "hata": 1,
    "uyarildi": false,
    "fiyat": {
     "7984197": 269900,
@@ -277,6 +277,7 @@
     "aarlen/handelspand/een-winkelruimte-een-ecowijk",
     "aarlen/huis/huis-met-3-slaapkamers-kelder-en-tuin-het-centrum-arlon",
     "alken/huis/instapklare-woning-met-3-slaapkamers-en-mooie-tuin-alken",
+    "andenne/appartement/duplex-1-chambre-renove-andenne",
     "antwerpen/appartement/3-slaapkamer-appartement-met-epc-b-op-linkeroever",
     "antwerpen/appartement/appartement-met-2-slaapkamers-antwerpen",
     "antwerpen/appartement/appartement-met-2-slaapkamers-en-een-terras-op-linkeroever",
@@ -431,6 +432,7 @@
     "deurne/huis/solide-woning-met-grote-tuin-deurne-zuid",
     "deurne/kantoor/instapklaar-kantoor-op-commerciele-zichtlocatie",
     "diest/appartement/instapklaar-appartement-met-tuin-centrum-diest",
+    "dilbeek/huis/gezellige-woning-met-3-slaapkamers-tuin-en-garage",
     "durbuy/appartement/appartement-a-vendre-a-durbuy",
     "eigenbrakel/appartement/lichtrijk-appartement-met-1-slaapkamer",
     "eigenbrakel/grond/lot-1-prachtige-bouwgrond-van-7956-m2-braine-lalleud",
@@ -520,6 +522,7 @@
     "veurne/garage/garagebox-te-koop-het-centrum-van-veurne",
     "veurne/huis/ruime-woning-met-garage-het-centrum-van-veurne",
     "veurne/huis/te-renoveren-halfopen-bebouwing-veurne",
+    "vilvoorde/appartement/gelijkvloers-appartement-het-centrum-van-vilvoorde",
     "waasmunster/huis/ruime-en-instapklare-woning-met-buitenruimte-waasmunster",
     "waregem/appartement/een-slaapkamer-appartement-te-koop-waregem-0",
     "waregem/huis/gezinswoning-te-renoveren-waregem-met-drie-slaapkamers",
@@ -813,7 +816,10 @@
     "brussel/appartement/kot-te-koop-brussel": 169000,
     "kasteelbrakel/huis/kangoeroewoning-prachtig-uitzicht-over-de-velden": 315000,
     "brussel/huis/huis-met-6-slaapkamers-te-koop-brussel": 985000,
-    "brussel/appartement/appartement-met-2-slaapkamers-te-koop-brussel-3": 270000
+    "brussel/appartement/appartement-met-2-slaapkamers-te-koop-brussel-3": 270000,
+    "andenne/appartement/duplex-1-chambre-renove-andenne": 129000,
+    "vilvoorde/appartement/gelijkvloers-appartement-het-centrum-van-vilvoorde": 220000,
+    "dilbeek/huis/gezellige-woning-met-3-slaapkamers-tuin-en-garage": 439000
    }
   },
   "heylen": {
@@ -6112,7 +6118,8 @@
     "1SI3S",
     "1SI3U",
     "1SI40",
-    "1SI42"
+    "1SI42",
+    "1SI4C"
    ],
    "hata": 0,
    "uyarildi": false,
@@ -6230,7 +6237,8 @@
     "1SI38": 268000,
     "1SI42": 215000,
     "1SI40": 215000,
-    "1SI3U": 159500
+    "1SI3U": 159500,
+    "1SI4C": 199900
    }
   },
   "vastgoedchase": {
